@@ -64,6 +64,12 @@ Esto creará un nuevo proyecto de Next.js con:
 1. En **Cursor**: ve a *File → Open Folder* y selecciona la carpeta **"saas"**
 2. Verás varios archivos y carpetas generados automáticamente por Next.js
 
+> ⚠️ **Actualización 2026 (no sale en el vídeo):** abre la terminal de Cursor dentro de `saas` y ejecuta esta línea. Sube Next.js y React a sus parches de seguridad; sin ella, `npm install @clerk/nextjs` falla en el Día 3 con un error `ERESOLVE`.
+>
+> ```bash
+> npm install next@15.5.29 react@19.1.10 react-dom@19.1.10
+> ```
+
 ---
 
 ### 🧱 Estructura del Proyecto
@@ -451,20 +457,14 @@ Instálalo ejecutando:
 npm install @tailwindcss/typography
 ```
 
-Luego, abre tu archivo `tailwind.config.js` y agrega el plugin al final:
+Luego, abre tu archivo `styles/globals.css` y añade el plugin justo debajo de la primera línea (`@import "tailwindcss";`):
 
-```javascript
-module.exports = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx}",
-    "./components/**/*.{js,ts,jsx,tsx}",
-  ],
-  theme: {
-    extend: {},
-  },
-  plugins: [require('@tailwindcss/typography')],
-}
+```css
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
 ```
+
+> ⚠️ **Actualización 2026:** el proyecto usa Tailwind CSS 4, que no tiene `tailwind.config.js`: los plugins se declaran en el CSS con `@plugin`. Si creas un `tailwind.config.js` como en versiones anteriores, Tailwind 4 lo ignora y la clase `prose` no hace nada.
 
 ---
 
@@ -645,7 +645,7 @@ export default function Home() {
                         Generador de Ideas de Negocio
                     </h1>
                     <p className="text-gray-600 dark:text-gray-400 text-lg">
-                        Inovación con el poder de la IA en tus dedos 
+                        Innovación con el poder de la IA en tus dedos 
                     </p>
                 </header>
 
@@ -655,7 +655,7 @@ export default function Home() {
                         {idea === '…loading' ? (
                             <div className="flex items-center justify-center py-12">
                                 <div className="animate-pulse text-gray-400">
-                                    Generando tu idea de neegocio...
+                                    Generando tu idea de negocio...
                                 </div>
                             </div>
                         ) : (

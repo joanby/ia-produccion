@@ -1794,7 +1794,7 @@ Todo gestionado por:
 
 - [Documentación GitHub Actions](https://docs.github.com/actions)
 - [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
-- [Mejores prácticas Terraform](https://www.terraform.io/docs/cloud/guides/recommended-practices)
+- [Mejores prácticas Terraform](https://developer.hashicorp.com/terraform/cloud-docs/recommended-practices)
 - [DevOps en AWS](https://aws.amazon.com/devops/)
 
 ## Notas finales

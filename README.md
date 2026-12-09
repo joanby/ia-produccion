@@ -26,8 +26,6 @@ Siempre es genial conectar en **LinkedIn** para seguir construyendo comunidad.
 Si publicas tus avances del curso o compartes tus proyectos, **etiquétame** y amplificaré tus logros:
 🔗 [LinkedIn de Juan Gabriel Gomila Salas](https://www.linkedin.com/in/juan-gabriel-gomila-salas)
 
-También estoy experimentando con **X** en [@edwarddonner](https://x.com/edwarddonner) — si estás por allí, ¡enséñame cómo se hace! 😂
-
 ---
 
 ### 📁 Cómo Está Organizado Este Repositorio
@@ -47,7 +45,7 @@ Repite esto para ti mismo entre dientes cada vez que te frustres con un obstácu
 1. Aceptaré cada obstáculo con una actitud positiva — ¡ahí es donde ocurre el aprendizaje!
 2. Estaré feliz de remangarme, investigar, hacer experimentos y publicar en foros.
 3. Usaré LLMs para ayudarme, pero reconoceré sus limitaciones y verificaré todo lo que sugieran.
-4. Publicaré incidencias en Frogames Formación, y Ed intentará ayudar, pero entiendo que no es código y si Ed no puede reproducir el problema, tendré que insistir o avanzar.
+4. Publicaré incidencias en Frogames Formación, y Juan Gabriel intentará ayudar, pero entiendo que no es código y si Juan Gabriel no puede reproducir el problema, tendré que insistir o avanzar.
 5. Buscaré oportunidades para ayudar a otros compañeros de la comunidad que estén atascados.
 
 Aun así, no dudes en contactar conmigo — haré todo lo posible por ayudarte. 💪

@@ -172,7 +172,3 @@ Tu clave API está:
 * 🧱 Almacenada de forma segura en las variables de entorno de Vercel
 * 💻 Accesible **solo** desde tu aplicación desplegada
 * 🚫 Invisible para el navegador o las herramientas de desarrollo
-
----
-
-¿Quieres que te prepare la **traducción completa al español** del archivo `instant.py` con comentarios educativos (para incluir en un notebook del curso)?

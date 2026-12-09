@@ -319,7 +319,7 @@ Tu app ahora cuenta con:
 
 ### La tabla de precios no aparece
 - Borra caché y cookies del navegador
-- Comprueba que `@clerk/nextjs` esté actualizado
+- Comprueba que `@clerk/nextjs` esté en la versión 6 (la del curso)
 - Asegura que la facturación esté habilitada en tu aplicación de Clerk
 
 ### Siempre ves la tabla de precios (incluso tras suscribirte)

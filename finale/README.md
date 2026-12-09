@@ -6,6 +6,8 @@
 
 *Si estás viendo esto en **Cursor**, haz clic derecho sobre el nombre del archivo en el Explorador de la izquierda y selecciona **“Open preview”** para verlo con formato completo.*
 
+> ⚠️ **Aviso 2026: el AgentCore Starter Toolkit está deprecado.** El paquete `bedrock-agentcore-starter-toolkit` (el que da los comandos `agentcore configure`, `launch` e `invoke` de esta lección) ya no se recomienda para proyectos nuevos; AWS lo sustituye por el [AgentCore CLI](https://github.com/aws/agentcore-cli). Lo anuncia el propio [repositorio del toolkit](https://github.com/aws/bedrock-agentcore-starter-toolkit). La deprecación no afecta a Amazon Bedrock AgentCore ni al SDK `bedrock-agentcore` que usamos en el código. Si sigues la lección con `uv sync`, se instala la versión fijada en `uv.lock` (0.1.10), que es la del vídeo.
+
 ---
 
 ### 🧩 Paso 1: IAM (sí… 😅)

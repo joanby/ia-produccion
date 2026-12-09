@@ -1,5 +1,7 @@
 # Día 5: Despliega tu SaaS en AWS App Runner
 
+> ⚠️ **Aviso 2026: App Runner ya no admite clientes nuevos.** AWS cerró App Runner a cuentas que no lo usaban antes; quien ya lo tenía puede seguir usándolo con normalidad. Si tu cuenta es nueva, no podrás crear el servicio de la Parte 7. Lo anuncia AWS aquí: [AWS App Runner availability change](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html). La alternativa que recomienda AWS es [Amazon ECS Express Mode](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-overview.html), que también despliega una imagen de contenedor desde ECR. Todo lo que hacemos hasta subir la imagen a ECR (Docker, IAM, ECR) te sirve igual.
+
 ## De Vercel a AWS: despliegue profesional en la nube
 
 Hoy llevarás tu Asistente de Consultas Médicas desde Vercel a AWS usando contenedores Docker y App Runner. Así es como los equipos profesionales despliegan aplicaciones de producción a escala.
@@ -45,7 +47,7 @@ Existe una opción para quienes usan AWS por primera vez que permite seleccionar
 Esto lo descubrió brillantemente el estudiante Andy C., quien compartió:
 
 > **Mensaje críptico de App Runner: "The AWS Access Key Id needs a subscription for the service"**  
-> Luché con este mensaje durante 24 horas y quería que todos supieran la causa raíz. Me aparecía cuando (1) intentaba crear una configuración de "Auto scaling" (por ejemplo, "Basic", como sugiere Ed) y (2) cuando trataba de guardar y crear mi servicio de App Runner.  
+> Luché con este mensaje durante 24 horas y quería que todos supieran la causa raíz. Me aparecía cuando (1) intentaba crear una configuración de "Auto scaling" (por ejemplo, "Basic", como se sugiere en el curso) y (2) cuando trataba de guardar y crear mi servicio de App Runner.  
 >  
 > El problema fue: estaba registrado en el free tier de AWS. Aparentemente el free tier no permite usar App Runner. Una vez que actualicé a la cuenta de pago, todo funcionó.  
 >  

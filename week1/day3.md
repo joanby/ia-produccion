@@ -46,8 +46,10 @@ Verás el panel de Clerk con tus claves API.
 
 En tu terminal, instala el SDK de Clerk:
 
+> ⚠️ **Actualización 2026:** fija la versión 6 de Clerk con `@6`. La versión 7 (Core 3), que es la que se instala hoy sin versión, ya no tiene `SignedIn`, `SignedOut` ni `Protect`, que son los componentes que usamos en el curso: el código compila, pero lanza un error al pintar la página (y `npm run build` se detiene al prerenderizar `/`). Antes debes haber ejecutado la línea de actualización de Next.js y React del Día 2.
+
 ```bash
-npm install @clerk/nextjs
+npm install @clerk/nextjs@6
 ```
 
 Para manejar streaming con autenticación, instala también:
@@ -357,7 +359,7 @@ vercel --prod
 
 Visita tu URL de producción y prueba todo el flujo de autenticación.
 
-NOTA: si te aparece un problema con la expiración del token JWT, revisa este [arreglo aportado por Artur P](../community_contributions/arturp_jwt_token_fix_notes.md)
+NOTA: si te aparece un problema con la expiración del token JWT, revisa este [arreglo aportado por Artur P](../community_contributions/jwt_token_60s_fix.md)
 
 ## ¿Qué está pasando?
 

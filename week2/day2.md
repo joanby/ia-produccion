@@ -477,7 +477,7 @@ def main():
     # Crear directorio de paquete
     os.makedirs("lambda-package")
 
-    # Instalar dependencias usando Docker con la imagen oficial de Lambda Python 3.12
+    # Instalar dependencias usando Docker con la imagen oficial de Lambda Python 3.13
     print("Instalando dependencias para runtime de Lambda...")
 
     subprocess.run(
@@ -555,7 +555,7 @@ Esto crea `lambda-deployment.zip` con tu función Lambda y todas las dependencia
 3. Elige **Crear desde cero**
 4. Configuración:
    - Nombre: `twin-api`
-   - Runtime: **Python 3.12**
+   - Runtime: **Python 3.13** (la misma versión con la que `deploy.py` empaqueta las dependencias)
    - Arquitectura: **x86_64**
 5. Haz clic en **Crear función**
 

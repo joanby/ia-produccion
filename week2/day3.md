@@ -831,6 +831,6 @@ Mañana (Día 4) vamos a:
 - [Precios de Bedrock](https://aws.amazon.com/bedrock/pricing/)
 - [Documentación de modelos Nova](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html)
 - [Documentación de CloudWatch](https://docs.aws.amazon.com/cloudwatch/)
-- [Gestión de costes AWS](https://aws.amazon.com/cost-management/)
+- [Gestión de costes AWS](https://aws.amazon.com/aws-cost-management/)
 
 ¡Enhorabuena por integrar AWS Bedrock con éxito! 🚀
