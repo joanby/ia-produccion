@@ -162,7 +162,7 @@ app = FastAPI()
 def idea():
     client = OpenAI()
     prompt = [{"role": "user", "content": "Dame nuevas ideas de negocio para agentes de IA"}]
-    response = client.chat.completions.create(model="gpt-5-nano", messages=prompt)
+    response = client.chat.completions.create(model="gpt-6-luna", messages=prompt)
     return response.choices[0].message.content
 ```
 
@@ -483,7 +483,7 @@ app = FastAPI()
 def idea():
     client = OpenAI()
     prompt = [{"role": "user", "content": "Inventa una nueva idea de negocio basada en agentes de IA"}]
-    stream = client.chat.completions.create(model="gpt-5-nano", messages=prompt, stream=True)
+    stream = client.chat.completions.create(model="gpt-6-luna", messages=prompt, stream=True)
 
     def event_stream():
         for chunk in stream:

@@ -240,7 +240,7 @@ async def chat(request: ChatRequest):
 
         # Call OpenAI API
         response = client.chat.completions.create(
-            model="gpt-4o-mini", 
+            model="gpt-6-luna", 
             messages=messages
         )
 
@@ -713,7 +713,7 @@ async def chat(request: ChatRequest):
         
         # Call OpenAI API
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gpt-6-luna",
             messages=messages
         )
         

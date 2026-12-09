@@ -65,11 +65,26 @@ Se comprobaron con `curl` todos los enlaces del repositorio. Los que no dan 200 
 - `week1/day1.part2.md`: quitada una pregunta que se había colado al final del texto («¿Quieres que te prepare la traducción completa…?»).
 - `week1/day2.md`: «Inovación» → «Innovación», «neegocio» → «negocio» (en el código de la página).
 
+## 7. Modelos de OpenAI que se apagan (9 de diciembre de 2026)
+
+**Qué pasaba.** Según la tabla «Upcoming deprecations» de la [página de retiradas de OpenAI](https://developers.openai.com/api/docs/deprecations), consultada el 9 de diciembre de 2026, `gpt-5-nano` se apaga el **11 de diciembre de 2026**, y `gpt-4o-mini` y `gpt-4.1-mini` el **14 de enero de 2027**. `gpt-4.1-nano` ya se apagó el 23 de octubre de 2026. Para todos ellos, OpenAI recomienda `gpt-6-luna`. A partir de esas fechas, cada llamada con el modelo viejo falla.
+
+**Qué cambia.** El nombre del modelo, nada más:
+- Semana 1 (`day1.part2.md`, `day2.md` ×2, `day3.md`, `day4.md`, `day5.md`): `gpt-5-nano` → `gpt-6-luna`.
+- Semana 2 (`day1.md` ×2, `day2.md`): `gpt-4o-mini` → `gpt-6-luna`.
+- `guides/09_ai_apis_and_ollama.ipynb`: los ejemplos de OpenAI, OpenRouter (`openai/gpt-6-luna`, que existe en su catálogo) y el Agents SDK pasan a `gpt-6-luna`. `guides/04_technical_foundations.ipynb`: los ejemplos de modelos («GPT-4.1» y «o3», los dos retirados) pasan a «GPT-6 Luna» y «GPT-6.2 Sol».
+- No se tocan las dos líneas comentadas de LangGraph y AutoGen de la Guía 9 (`# llm = ChatOpenAI(model="gpt-4o-mini")`): enseñan la línea que sustituyes en laboratorios que no están en este repositorio.
+
+`gpt-6-luna` es un modelo de razonamiento. Según [su ficha](https://developers.openai.com/api/docs/models/gpt-6-luna), admite Chat Completions con streaming, y Chat Completions solo admite *function calling* con `reasoning_effort` en `none`. Ninguna llamada del curso pasa `temperature`, `top_p`, `max_tokens` ni herramientas, así que no hay que tocar ningún otro parámetro. La llamada de `week2/day3.md` con `"temperature": 0.7` va a Bedrock, no a OpenAI: no cambia.
+
+**Cómo se ha comprobado.** Los `server.py` de las guías (Semana 1, Días 1 a 5; Semana 2, Días 1 y 2), copiados tal cual del `.md`, ejecutados con FastAPI `TestClient` y el SDK de OpenAI 3.66.0 (el último; `requirements.txt` no lo fija) contra un servidor falso local: las 9 rutas responden 200, con y sin streaming, y la petición sale con `model: "gpt-6-luna"` y sin ningún otro parámetro. **No se ha probado con una llamada real a OpenAI**, porque no tenemos clave: que `gpt-6-luna` responda como en el vídeo no está comprobado.
+
 ## Lo que puede verse distinto al vídeo
 
 - En el Día 2 hay una línea de `npm install` más, y en el Día 3 el comando de Clerk lleva `@6`.
 - En el Día 2, el plugin de tipografía se añade en `styles/globals.css` y no en `tailwind.config.js`.
 - En la Semana 2, la Lambda se crea con Python 3.13 (en el vídeo ya era así).
+- El modelo es `gpt-6-luna` en lugar de `gpt-5-nano` (Semana 1) y `gpt-4o-mini` (Semana 2). `gpt-4o-mini` no razonaba y `gpt-6-luna` sí, así que en la Semana 2 la respuesta puede tardar más; no lo hemos medido.
 
 ## Lo que no se ha ejecutado
 
@@ -82,6 +97,5 @@ Se comprobaron con `curl` todos los enlaces del repositorio. Los que no dan 200 
 
 - **App Runner** no funciona en cuentas nuevas de AWS. El Día 5 sigue explicando App Runner; con cuenta nueva hay que usar ECS Express Mode por tu cuenta.
 - `npm audit` sigue avisando de vulnerabilidades moderadas y altas en dependencias de Next.js 15.5 (`postcss`, `sharp`). No impiden seguir el curso; quitarlas exige pasar a Next.js 16.
-- `gpt-5-nano` figura como obsoleto en la documentación de OpenAI, sin fecha de retirada. El código lo sigue usando.
 - Los IDs de Bedrock de `week2/day4.md` siguen sin prefijo de región (`amazon.nova-lite-v1:0`); en el vídeo se cambian a `eu.…`. No lo hemos tocado porque no hemos podido comprobar qué región usa la Lambda.
 - Los workflows de GitHub Actions de la Semana 2 usan acciones `@v4`/`@v5` y Node 20, que ya no tiene soporte. No se han ejecutado.

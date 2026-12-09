@@ -71,7 +71,7 @@ def instant():
 Por favor, responde con un anuncio entusiasta para dar la bienvenida a los visitantes, explicando que el sitio está en producción por primera vez.
 """
     messages = [{"role": "user", "content": message}]
-    response = client.chat.completions.create(model="gpt-5-nano", messages=messages)
+    response = client.chat.completions.create(model="gpt-6-luna", messages=messages)
     reply = response.choices[0].message.content.replace("\n", "<br/>")
     html = f"<html><head><title>¡En vivo al instante!</title></head><body><p>{reply}</p></body></html>"
     return html
