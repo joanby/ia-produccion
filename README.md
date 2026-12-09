@@ -1,5 +1,7 @@
 # IA en Producción
 
+> **Actualización 2026.** Si empiezas el curso hoy, usa la rama [`update-2026`](https://github.com/joanby/ia-produccion/tree/update-2026): tiene el código al día para que funcione con las versiones actuales. Qué se ha cambiado y por qué está en su [`CAMBIOS-2026.md`](https://github.com/joanby/ia-produccion/blob/update-2026/CAMBIOS-2026.md). Para usarla: `git clone -b update-2026 https://github.com/joanby/ia-produccion.git` (o `git checkout update-2026` si ya lo tienes clonado).
+
 ## Implementa IA Generativa e IA Agéntica a Gran Escala en 4 Semanas 🚀
 
 ![Imagen del Curso](assets/course.png)
