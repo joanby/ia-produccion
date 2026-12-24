@@ -79,6 +79,14 @@ Se comprobaron con `curl` todos los enlaces del repositorio. Los que no dan 200 
 
 **Cómo se ha comprobado.** Los `server.py` de las guías (Semana 1, Días 1 a 5; Semana 2, Días 1 y 2), copiados tal cual del `.md`, ejecutados con FastAPI `TestClient` y el SDK de OpenAI 3.66.0 (el último; `requirements.txt` no lo fija) contra un servidor falso local: las 9 rutas responden 200, con y sin streaming, y la petición sale con `model: "gpt-6-luna"` y sin ningún otro parámetro. **No se ha probado con una llamada real a OpenAI**, porque no tenemos clave: que `gpt-6-luna` responda como en el vídeo no está comprobado.
 
+## 8. `finale`: Claude Sonnet 4 ya no está en Bedrock (24 de diciembre de 2026)
+
+**Qué pasaba.** `Agent()` sin modelo usa el que trae `strands-agents` 1.8.0, la versión fijada: Claude Sonnet 4, que AWS retiró de Bedrock el 14 de octubre de 2026.
+
+**Qué cambia.** `finale/looper.py` y el código de `finale/README.md` fijan `model="global.anthropic.claude-sonnet-4-6"`; el README pide acceso a ese modelo.
+
+**Cómo se ha comprobado.** `looper.py` se importa con `uv run --frozen` y el agente queda con ese modelo. No se ha llamado a Bedrock.
+
 ## Lo que puede verse distinto al vídeo
 
 - En el Día 2 hay una línea de `npm install` más, y en el Día 3 el comando de Clerk lleva `@6`.

@@ -24,7 +24,7 @@
    * `AWSCodeBuildAdminAccess`
    * `BedrockAgentCoreFullAccess`
 
-Además, a partir de hoy, necesitas tener acceso al modelo **Claude Sonnet 4** en la región **us-west-2**.
+Además, a partir de hoy, necesitas tener acceso al modelo **Claude Sonnet 4.6** en la región **us-west-2**. (En el vídeo es Claude Sonnet 4, que AWS retiró de Bedrock el 14 de octubre de 2026; por eso el código fija ahora el modelo en `Agent(model=...)`.)
 
 #### Ahora inicia sesión como tu usuario IAM.
 
@@ -84,7 +84,7 @@ from strands import Agent, tool
 import math
 
 app = BedrockAgentCoreApp()
-agent = Agent()
+agent = Agent(model="global.anthropic.claude-sonnet-4-6")
 
 @app.entrypoint
 def invoke(payload):
@@ -176,7 +176,7 @@ def take_square_root(input_number: float):
     return str(math.sqrt(input_number))
 ```
 
-Y cambia `agent = Agent()` por `agent = Agent(tools=[take_square_root])`
+Y cambia `agent = Agent(model="global.anthropic.claude-sonnet-4-6")` por `agent = Agent(model="global.anthropic.claude-sonnet-4-6", tools=[take_square_root])`
 
 Y luego:
 
@@ -255,7 +255,7 @@ def list_todos() -> str:
 
 
 tools = [create_todos, mark_complete, list_todos]
-agent = Agent(system_prompt=system_prompt, tools=tools)
+agent = Agent(model="global.anthropic.claude-sonnet-4-6", system_prompt=system_prompt, tools=tools)
 
 
 @app.entrypoint

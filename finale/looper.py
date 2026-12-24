@@ -75,7 +75,7 @@ def list_todos() -> str:
 
 
 tools = [create_todos, mark_complete, list_todos, execute_python]
-agent = Agent(system_prompt=system_prompt, tools=tools)
+agent = Agent(model="global.anthropic.claude-sonnet-4-6", system_prompt=system_prompt, tools=tools)
 
 
 @app.entrypoint
